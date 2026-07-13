@@ -10,7 +10,7 @@ import Stack from "@/components/Stack";
 import Badges from "@/components/Badges";
 import Contact from "@/components/Contact";
 import Cursor from "@/components/Cursor";
-import { ScrollProgress } from "@/components/SectionIndicator";
+import { ScrollProgress, SectionIndicator } from "@/components/SectionIndicator";
 
 const Scene3D = dynamic(() => import("@/components/Scene3D"), { ssr: false });
 
@@ -27,6 +27,7 @@ export default function Home() {
 
       {/* UI */}
       <ScrollProgress />
+      <SectionIndicator />
       <Cursor />
       <Nav />
 
