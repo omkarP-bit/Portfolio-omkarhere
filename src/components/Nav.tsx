@@ -1,7 +1,6 @@
 "use client";
 
 import { useState, useEffect } from "react";
-import { motion, AnimatePresence } from "framer-motion";
 
 const links = [
   { href: "#work", label: "Work" },
@@ -23,73 +22,57 @@ export default function Nav() {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 border-b border-transparent ${
+      className={`fixed top-0 left-0 right-0 z-[100] transition-all duration-300 border-b ${
         scrolled
-          ? "bg-[rgba(10,10,9,0.82)] backdrop-blur-[14px] py-4 border-line-soft"
-          : "py-6"
+          ? "bg-[#EDEAE1] border-[rgba(17,17,17,0.12)] py-3"
+          : "bg-[#EDEAE1] border-transparent py-4"
       }`}
     >
-      <div className="flex items-center justify-between max-w-[1320px] mx-auto px-6 md:px-11">
-        <div className="font-display font-bold text-[19px] tracking-tight">
-          OMKAR<span className="pulse text-accent">.</span>
-        </div>
+      <div className="flex items-center justify-between max-w-[1200px] mx-auto px-6">
+        <a href="#" className="font-display font-bold text-[22px] tracking-tight text-ink">
+          OMKAR<span className="text-orange">.</span>
+        </a>
 
-        {/* Desktop nav */}
-        <nav className="hidden md:flex gap-[38px] items-center">
-          {links.map((l) => (
-            <a
-              key={l.href}
-              href={l.href}
-              className="font-mono text-xs tracking-[0.06em] uppercase text-cream-dim hover:text-cream transition-colors relative group"
-            >
-              {l.label}
-              <span className="absolute left-0 bottom-[-5px] w-0 h-px bg-accent transition-[width] duration-300 group-hover:w-full" />
-            </a>
-          ))}
+        <nav className="hidden md:flex gap-8 items-center">
+          <a href="#work" className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-dim hover:text-ink transition-colors">Work</a>
+          <a href="#about" className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-dim hover:text-ink transition-colors">About</a>
+          <a href="#stack" className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-dim hover:text-ink transition-colors">Stack</a>
+          <a href="#credentials" className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-dim hover:text-ink transition-colors">Credentials</a>
+          <a href="#contact" className="font-mono text-[11px] font-semibold uppercase tracking-[0.06em] text-ink-dim hover:text-ink transition-colors">Contact</a>
         </nav>
 
         <a
           href="#contact"
-          className="hidden md:inline-flex font-mono text-[11.5px] tracking-[0.04em] border border-line rounded-full px-[18px] py-[9px] hover:border-accent hover:bg-[rgba(94,234,212,0.08)] transition-all"
+          className="hidden md:inline-flex font-mono text-[11px] font-semibold tracking-[0.04em] border-2 border-ink px-4 py-2 hover:bg-ink hover:text-bg transition-all"
         >
-          Say hello →
+          Hire me →
         </a>
 
-        {/* Mobile toggle */}
         <button
           onClick={() => setOpen(!open)}
           className="md:hidden flex flex-col gap-[5px] bg-transparent border-none cursor-pointer"
           aria-label="Menu"
         >
-          <span className="w-[22px] h-[1.5px] bg-cream" />
-          <span className="w-[22px] h-[1.5px] bg-cream" />
-          <span className="w-[22px] h-[1.5px] bg-cream" />
+          <span className="w-[22px] h-[2px] bg-ink" />
+          <span className="w-[22px] h-[2px] bg-ink" />
+          <span className="w-[22px] h-[2px] bg-ink" />
         </button>
       </div>
 
-      {/* Mobile menu */}
-      <AnimatePresence>
-        {open && (
-          <motion.nav
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ duration: 0.3, ease: "easeInOut" }}
-            className="md:hidden fixed inset-y-0 right-0 w-[78%] max-w-[320px] bg-bg-1 flex flex-col items-start pt-24 px-8 gap-6 border-l border-line z-50"
-          >
-            {links.map((l) => (
-              <a
-                key={l.href}
-                href={l.href}
-                onClick={() => setOpen(false)}
-                className="font-mono text-sm tracking-[0.06em] uppercase text-cream-dim hover:text-cream transition-colors"
-              >
-                {l.label}
-              </a>
-            ))}
-          </motion.nav>
-        )}
-      </AnimatePresence>
+      {open && (
+        <nav className="md:hidden fixed inset-0 bg-bg z-50 flex flex-col items-center justify-center gap-8">
+          {links.map((l) => (
+            <a
+              key={l.href}
+              href={l.href}
+              onClick={() => setOpen(false)}
+              className="font-display text-4xl font-bold uppercase text-ink hover:text-orange transition-colors"
+            >
+              {l.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

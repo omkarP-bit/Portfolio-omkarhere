@@ -1,7 +1,6 @@
 "use client";
 
 import { useEffect, useRef } from "react";
-import { motion } from "framer-motion";
 
 export default function Hero() {
   const tagRef = useRef<HTMLDivElement>(null);
@@ -23,75 +22,63 @@ export default function Hero() {
   }, []);
 
   return (
-    <section className="min-h-screen flex flex-col justify-center px-6 md:px-11 max-w-[1320px] mx-auto pt-36 pb-16 relative z-[1]">
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.2 }}
-      >
-        <div
+    <section className="min-h-screen flex flex-col justify-center px-6 max-w-[1200px] mx-auto pt-28 pb-16 relative z-[1]">
+      <div className="stamp mb-8">
+        <span className="text-orange">⚡</span>
+        <span
           ref={tagRef}
           data-text="Cloud & DevOps Engineer · Pune, India"
-          className="font-mono text-xs tracking-[0.1em] uppercase text-accent flex items-center gap-2.5 mb-7"
         />
-      </motion.div>
+      </div>
 
-      <motion.h1
-        initial={{ opacity: 0, y: 30 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.9, delay: 0.4 }}
-        className="font-display font-bold tracking-[-0.03em] leading-[0.96] text-[clamp(42px,8.6vw,118px)] glow-text"
-      >
+      <h1 className="font-display font-bold tracking-[-0.03em] leading-[0.92] text-[clamp(48px,10vw,130px)] uppercase text-ink mb-8">
         I build cloud
         <br />
         systems that{" "}
-        <span className="italic font-medium text-accent">stay</span>
+        <span className="text-orange italic">stay</span>
         <br />
-        <em className="font-normal text-cream-faint not-italic">online.</em>
-      </motion.h1>
+        <span className="text-ink-faint">online.</span>
+      </h1>
 
-      <motion.div
-        initial={{ opacity: 0, y: 20 }}
-        animate={{ opacity: 1, y: 0 }}
-        transition={{ duration: 0.8, delay: 0.7 }}
-        className="flex flex-col md:flex-row justify-between items-start md:items-end mt-12 gap-10 flex-wrap"
-      >
-        <p className="max-w-[420px] text-cream-dim text-base leading-[1.7]">
-          B.Tech AI & Data Science student at VIT Pune. I design{" "}
-          <b className="text-cream font-semibold">
-            Kubernetes-orchestrated infrastructure
-          </b>
-          , DevSecOps pipelines, and observability platforms that hold up under
-          real traffic.
-        </p>
-        <div className="flex gap-3.5 flex-wrap">
-          <a
-            href="#work"
-            className="font-mono text-[12.5px] tracking-[0.03em] px-6 py-[15px] rounded-full bg-cream text-bg font-semibold inline-flex items-center gap-2 hover:bg-accent hover:-translate-y-0.5 transition-all"
-          >
-            View work
-          </a>
-          <a
-            href="#contact"
-            className="font-mono text-[12.5px] tracking-[0.03em] px-6 py-[15px] rounded-full border border-line text-cream inline-flex items-center gap-2 hover:border-cream hover:bg-[rgba(255,255,255,0.04)] transition-all"
-          >
-            Get in touch
-          </a>
+      <div className="hero-meta max-w-[500px] mb-10">
+        <div className="hero-meta-item">
+          <div className="value">8.6</div>
+          <div className="label">CGPA / 10.0</div>
         </div>
-      </motion.div>
+        <div className="hero-meta-item">
+          <div className="value">3</div>
+          <div className="label">Systems Shipped</div>
+        </div>
+        <div className="hero-meta-item">
+          <div className="value">2028</div>
+          <div className="label">Graduating</div>
+        </div>
+        <div className="hero-meta-item">
+          <div className="value">100+</div>
+          <div className="label">Students Mentored</div>
+        </div>
+      </div>
 
-      {/* Scroll cue */}
-      <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ delay: 1.2, duration: 0.8 }}
-        className="absolute bottom-6 left-6 md:left-11 font-mono text-[11px] text-cream-faint flex items-center gap-2.5"
-      >
-        <div className="w-px h-[34px] bg-gradient-to-b from-cream-faint to-transparent relative overflow-hidden">
-          <div className="absolute top-[-100%] left-0 w-full h-full bg-accent animate-[scrolldown_2s_ease-in-out_infinite]" />
-        </div>
-        SCROLL
-      </motion.div>
+      <p className="max-w-[600px] text-ink-dim text-sm leading-[1.7] font-mono">
+        B.Tech AI & Data Science student at VIT Pune. I design{" "}
+        <b className="text-ink font-bold">Kubernetes-orchestrated infrastructure</b>,
+        DevSecOps pipelines, and observability platforms that hold up under real traffic.
+      </p>
+
+      <div className="flex gap-4 mt-8">
+        <a
+          href="#work"
+          className="font-mono text-[12px] font-semibold tracking-[0.03em] px-6 py-3 border-2 border-ink bg-ink text-bg hover:bg-orange hover:border-orange transition-all"
+        >
+          View work ↓
+        </a>
+        <a
+          href="#contact"
+          className="font-mono text-[12px] font-semibold tracking-[0.03em] px-6 py-3 border-2 border-ink text-ink hover:bg-ink hover:text-bg transition-all"
+        >
+          Get in touch
+        </a>
+      </div>
     </section>
   );
 }
